@@ -7,8 +7,121 @@
     <title>{% block title %}{% endblock%}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <style>
+      :root {
+          --milk: #F5EFE6;
+          --cream: #E8DCCB;
+          --coffee-light: #D6C0A8;
+          --coffee: #5C4033;
+          --caramel: #8B6244;
+          --chocolate: #2b2014;
+          --espresso: #34251F;
+          --text-muted: #8A7665;
+          --border: #E0D0BD;
+          --white: #FFFCF7;
+      }
+
       body {
-        background-color: #fffdf2;
+          background-color: var(--milk);
+          color: var(--espresso);
+          font-family: Arial, sans-serif;
+      }
+
+      /* Заголовки */
+      h1, h2, h3, h4, h5 {
+          color: var(--chocolate);
+          font-weight: 700;
+      }
+
+      /* Навігація */
+      .navbar {
+          background-color: var(--chocolate) !important;
+      }
+
+      .navbar-brand,
+      .navbar .nav-link {
+          color: var(--milk) !important;
+      }
+
+      .navbar .nav-link:hover {
+          color: var(--coffee-light) !important;
+      }
+
+      /* Картки */
+      .card,
+      .list-group-item {
+          background-color: var(--white);
+          border: 1px solid var(--border);
+          color: var(--espresso);
+          border-radius: 12px;
+      }
+
+      /* Кнопки */
+      .btn-primary,
+      .btn-solid,
+      .profile-save-btn {
+          background-color: var(--coffee);
+          border-color: var(--coffee);
+          color: white;
+      }
+
+      .btn-primary:hover,
+      .btn-solid:hover,
+      .profile-save-btn:hover {
+          background-color: var(--chocolate);
+          border-color: var(--chocolate);
+          color: white;
+      }
+
+      .btn-outline-primary {
+          color: var(--chocolate);
+          border-color: var(--coffee);
+      }
+
+      .btn-outline-primary:hover {
+          background-color: var(--coffee);
+          border-color: var(--coffee);
+          color: white;
+      }
+
+      /* Поля введення */
+      .form-control,
+      .form-select {
+          background-color: var(--white);
+          border: 1px solid var(--border);
+          color: var(--espresso);
+          border-radius: 9px;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+          border-color: var(--coffee);
+          box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.18);
+      }
+
+      /* Посилання */
+      a {
+          color: var(--caramel);
+      }
+
+      a:hover {
+          color: var(--chocolate);
+      }
+
+      /* Розділювачі */
+      hr {
+          border-color: var(--border);
+          opacity: 1;
+      }
+
+      /* Текст */
+      .text-muted {
+          color: var(--text-muted) !important;
+      }
+
+      /* Футер */
+      footer {
+          background-color: var(--chocolate);
+          color: var(--milk);
       }
     </style>
   </head>

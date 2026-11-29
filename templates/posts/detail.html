@@ -5,6 +5,26 @@
 {% endblock %}
 
 {% block content %}
+
+<style>
+  a:link {
+    text-decoration: none;
+  }
+
+  a:visited {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  a:active {
+    text-decoration: none;
+  }
+</style>
+
+
 <div class="card" style="max-width: 320px;">
   <div class="d-flex w-100 justify-content-between">
       <small>{{ post.created_at }}</small>
@@ -16,7 +36,12 @@
     <hr>
     <div class="row">
       <div class="col">
-        <p class="card-subtitle fg-3">{{ post.author }}</p>
+        <p class="card-subtitle">
+          Автор:
+          <a href="{% url 'public_profile' post.author.username %}">
+            {{ post.author.username }}
+          </a>
+        </p>
       </div>
 
       <div class="col">
@@ -123,7 +148,10 @@
         {% endif %}
 
         <figcaption class="blockquote-footer">
-          {{ comment.author }} <cite title="Source Title">{{ comment.created_at }}</cite>
+          <a href="{% url 'public_profile' comment.author.username %}">
+            {{ comment.author.username }}
+          </a>
+          <cite title="Source Title">{{ comment.created_at }}</cite>
         </figcaption>
       </figure>
     </div>

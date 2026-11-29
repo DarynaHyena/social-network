@@ -44,7 +44,7 @@ class ProfileUpdateView(LoginRequiredMixin, UpdateView):
         return super().form_valid(form)
     
 
-class PublicProfileView(LoginRequiredMixin, DetailView):
+class PublicProfileView(DetailView):
     model = CustomUser
     template_name = 'authentication/public_profile.html'
     context_object_name = 'user_profile'

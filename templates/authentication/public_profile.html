@@ -5,206 +5,196 @@
 {% block content %}
 
 <style>
-    .profile-page {
-        max-width: 1050px;
-        margin: 30px auto;
-        color: #e8edf7;
-    }
+.profile-page {
+    max-width: 1050px;
+    margin: 30px auto;
+    color: var(--espresso);
+}
 
-    .profile-card {
-        background: #30302c;
-        border: 1px solid #29354a;
-        border-radius: 18px;
-        overflow: hidden;
-        margin-bottom: 25px;
-    }
+.profile-card,
+.stat-card,
+.post-card,
+.empty-posts {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(92, 64, 51, 0.06);
+}
 
+.profile-cover {
+    height: 230px;
+    background: linear-gradient(120deg, #A67C52, #D6C0A8, #5C4033);
+    background-size: cover;
+    background-position: center;
+}
+
+.profile-main {
+    padding: 0 30px 25px;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.profile-avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 6px solid var(--white);
+    background: var(--coffee-light);
+    object-fit: cover;
+    margin-top: -75px;
+}
+
+.avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    font-weight: 700;
+    color: var(--chocolate);
+}
+
+.edit-profile {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: var(--coffee);
+    color: white;
+    text-decoration: none;
+}
+
+.edit-profile:hover {
+    background: var(--chocolate);
+    color: white;
+}
+
+.profile-name {
+    margin-top: 15px;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--chocolate);
+}
+
+.profile-username {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.profile-role {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--chocolate);
+    font-size: 12px;
+}
+
+.profile-info {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--caramel);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+    color: var(--chocolate);
+}
+
+.post-card {
+    padding: 22px;
+}
+
+.post-title {
+    font-size: 19px;
+    font-weight: 650;
+    margin-bottom: 10px;
+    color: var(--chocolate);
+}
+
+.post-content {
+    color: var(--espresso);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.post-image {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.post-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.empty-posts {
+    padding: 35px;
+    text-align: center;
+    color: var(--text-muted);
+    border-style: dashed;
+}
+
+@media (max-width: 600px) {
     .profile-cover {
-        height: 230px;
-        background: linear-gradient(120deg, #172d50, #345b85, #18283f);
-        background-size: cover;
-        background-position: center;
+        height: 160px;
     }
 
     .profile-main {
-        padding: 0 30px 25px;
-    }
-
-    .profile-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        flex-wrap: wrap;
-        gap: 15px;
+        padding: 0 18px 22px;
     }
 
     .profile-avatar {
-        width: 145px;
-        height: 145px;
-        border-radius: 50%;
-        border: 6px solid #171e2d;
-        background: #304b70;
-        object-fit: cover;
-        margin-top: -75px;
-    }
-
-    .avatar-placeholder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 55px;
-        font-weight: 700;
-        color: #dceaff;
-    }
-
-    .edit-profile {
-        display: inline-block;
-        padding: 10px 20px;
-        border-radius: 10px;
-        background: #477fbd;
-        color: white;
-        text-decoration: none;
-        transition: .2s;
-    }
-
-    .edit-profile:hover {
-        background: #6199d5;
-        color: white;
+        width: 115px;
+        height: 115px;
+        margin-top: -58px;
     }
 
     .profile-name {
-        margin-top: 15px;
-        font-size: 27px;
-        font-weight: 700;
+        font-size: 23px;
     }
-
-    .profile-username {
-        color: #8e9bb1;
-        font-size: 15px;
-    }
-
-    .profile-role {
-        display: inline-block;
-        margin-top: 10px;
-        padding: 5px 12px;
-        border-radius: 20px;
-        background: #253d5d;
-        color: #9fcaff;
-        font-size: 12px;
-    }
-
-    .profile-description {
-        color: #b4bfd1;
-        margin-top: 15px;
-    }
-
-    .profile-info {
-        color: #8795aa;
-        font-size: 13px;
-        margin-top: 12px;
-    }
-
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-        gap: 12px;
-        margin-bottom: 25px;
-    }
-
-    .stat-card {
-        background: #171e2d;
-        border: 1px solid #29354a;
-        border-radius: 14px;
-        padding: 18px 10px;
-        text-align: center;
-    }
-
-    .stat-number {
-        display: block;
-        font-size: 25px;
-        font-weight: 700;
-        color: #8bbcff;
-    }
-
-    .stat-label {
-        color: #98a6ba;
-        font-size: 13px;
-    }
-
-    .section-title {
-        font-size: 21px;
-        font-weight: 700;
-        margin: 25px 0 15px;
-    }
-
-    .post-card {
-        background: #171e2d;
-        border: 1px solid #29354a;
-        border-radius: 15px;
-        padding: 22px;
-        margin-bottom: 15px;
-    }
-
-    .post-title {
-        font-size: 19px;
-        font-weight: 650;
-        margin-bottom: 10px;
-        color: #eaf2ff;
-    }
-
-    .post-content {
-        color: #b9c4d5;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
-
-    .post-image {
-        width: 100%;
-        max-height: 420px;
-        object-fit: cover;
-        border-radius: 12px;
-        margin-top: 15px;
-    }
-
-    .post-meta {
-        color: #8291a8;
-        font-size: 12px;
-        margin-top: 15px;
-    }
-
-    .empty-posts {
-        background: #171e2d;
-        border: 1px dashed #3b4d67;
-        border-radius: 15px;
-        padding: 35px;
-        text-align: center;
-        color: #94a4ba;
-    }
-
-    @media (max-width: 600px) {
-        .profile-cover {
-            height: 160px;
-        }
-
-        .profile-main {
-            padding: 0 18px 22px;
-        }
-
-        .profile-avatar {
-            width: 115px;
-            height: 115px;
-            margin-top: -58px;
-        }
-
-        .profile-name {
-            font-size: 23px;
-        }
-    }
+}
 </style>
 
 <div class="profile-page">
 
-    <!-- Основна картка профілю -->
     <div class="profile-card">
 
         <div class="profile-cover"
@@ -214,13 +204,12 @@
         </div>
 
         <div class="profile-main">
-
             <div class="profile-top">
 
                 {% if user_profile.avatar %}
                     <img src="{{ user_profile.avatar.url }}"
                          class="profile-avatar"
-                         alt="Аватар користувача">
+                         alt="Аватар">
                 {% else %}
                     <div class="profile-avatar avatar-placeholder">
                         {{ user_profile.username|first|upper }}
@@ -254,14 +243,10 @@
             <div class="profile-info">
                 На Nexora з {{ user_profile.date_joined|date:"d.m.Y" }}
             </div>
-
         </div>
     </div>
 
-
-    <!-- Статистика -->
     <div class="stats-grid">
-
         <div class="stat-card">
             <span class="stat-number">{{ posts_count }}</span>
             <span class="stat-label">Дописи</span>
@@ -291,20 +276,13 @@
             <span class="stat-number">{{ owned_communities_count }}</span>
             <span class="stat-label">Власні спільноти</span>
         </div>
-
     </div>
 
-
-    <!-- Дописи користувача -->
     <h2 class="section-title">Дописи користувача</h2>
 
     {% for post in posts %}
-
         <div class="post-card">
-
-            <div class="post-title">
-                {{ post.title }}
-            </div>
+            <div class="post-title">{{ post.title }}</div>
 
             <div class="post-content">
                 {{ post.content|linebreaksbr }}
@@ -322,16 +300,12 @@
                 {% endif %}
                 {{ post.created_at|date:"d.m.Y H:i" }}
             </div>
-
         </div>
-
     {% empty %}
-
         <div class="empty-posts">
             <h3>Поки що тут тихо...</h3>
             <p>Користувач ще не опублікував жодного допису.</p>
         </div>
-
     {% endfor %}
 
 </div>

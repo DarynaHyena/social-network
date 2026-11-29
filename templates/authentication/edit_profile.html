@@ -11,34 +11,32 @@
     }
 
     .profile-edit-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 18px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 20px;
         overflow: hidden;
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 8px 28px rgba(92, 64, 51, 0.10);
     }
 
     .profile-edit-header {
         position: relative;
-        background: linear-gradient(
-            rgba(25, 25, 45, 0.35),
-            rgba(25, 25, 45, 0.55)
-        );
+        background-color: var(--chocolate);
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        color: white;
+        color: var(--milk);
         padding: 30px;
         min-height: 250px;
     }
 
     .profile-avatar {
-        width: 100px;
-        height: 100px;
+        width: 105px;
+        height: 105px;
         border-radius: 50%;
         overflow: hidden;
-        background: #ffffff;
-        color: #514b80;
+        background: var(--coffee-light);
+        color: var(--chocolate);
+        border: 4px solid var(--milk);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -52,20 +50,6 @@
         object-fit: cover;
     }
 
-    .profile-cover {
-        width: 100%;
-        height: 200px;
-        overflow: hidden;
-        border-radius: 12px;
-        margin-bottom: 20px;
-    }
-
-    .profile-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
     .profile-edit-body {
         padding: 30px;
     }
@@ -73,17 +57,21 @@
     .profile-edit-body label {
         font-weight: 600;
         margin-bottom: 7px;
-        color: #343a40;
+        color: var(--chocolate);
     }
 
     .profile-edit-body input {
+        border: 1px solid var(--border);
+        background: var(--milk);
         border-radius: 9px;
         padding: 11px 13px;
+        width: 100%;
     }
 
     .profile-edit-body input:focus {
-        border-color: #7166a8;
-        box-shadow: 0 0 0 3px rgba(113, 102, 168, 0.15);
+        border-color: var(--coffee);
+        box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.15);
+        outline: none;
     }
 
     .profile-field {
@@ -91,22 +79,23 @@
     }
 
     .profile-save-btn {
-        background: #514b80;
+        background: var(--coffee);
         color: white;
         border: none;
         border-radius: 9px;
         padding: 11px 24px;
-        transition: 0.2s;
     }
 
     .profile-save-btn:hover {
-        background: #39345f;
+        background: var(--chocolate);
         color: white;
     }
 
     .profile-cancel-btn {
         border-radius: 9px;
         padding: 10px 20px;
+        color: var(--chocolate);
+        border-color: var(--coffee);
     }
 
     @media (max-width: 576px) {
